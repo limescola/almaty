@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алматы · 13–17 августа</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12111A;
+    --ink-2:#1A1926;
+    --panel:#201E2E;
+    --sand:#EBE3D4;
+    --sand-dim:#A8A091;
+    --muted:#7C7690;
+    --ember:#F0643A;
+    --ember-soft:#F58A63;
+    --teal:#4EBAA8;
+    --gold:#E7B14C;
+    --line:#302D42;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--sand);
+    font-family:'Manrope',system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:96vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero .photo{position:absolute;inset:0;z-index:0;background:linear-gradient(120deg,#241a2b,#12202a)}
+  .hero .photo img{width:100%;height:100%;object-fit:cover;opacity:.62;filter:saturate(1.05)}
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(18,17,26,.55) 0%,rgba(18,17,26,.2) 38%,rgba(18,17,26,.85) 82%,var(--ink) 100%)}
+  .hero-inner{position:relative;z-index:2;width:100%;padding-bottom:56px}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--ember-soft)}
+  .hero h1{font-family:'Unbounded',sans-serif;font-weight:800;line-height:.9;
+    font-size:clamp(58px,14vw,150px);letter-spacing:-.01em;margin:14px 0 0;
+    text-shadow:0 8px 40px rgba(0,0,0,.4)}
+  .hero .lede{max-width:620px;margin-top:22px;font-size:clamp(16px,2.3vw,20px);color:#E7DECE}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .stat{border:1px solid var(--line);background:rgba(32,30,46,.6);backdrop-filter:blur(6px);
+    border-radius:100px;padding:8px 16px;font-size:13px}
+  .stat b{color:var(--teal);font-family:'JetBrains Mono',monospace}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:74px 0}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:40px;flex-wrap:wrap}
+  .sec-head .num{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:14px}
+  .sec-head h2{font-family:'Unbounded',sans-serif;font-weight:600;font-size:clamp(26px,4.4vw,40px);letter-spacing:-.01em}
+  .sec-head p{color:var(--sand-dim);flex-basis:100%;max-width:640px;font-size:15px}
+
+  /* ---------- ROUTE / DAYS ---------- */
+  .route{position:relative}
+  .day{position:relative;display:grid;grid-template-columns:132px 1fr;gap:0;
+    padding-bottom:22px}
+  .rail{position:relative}
+  .rail::before{content:"";position:absolute;left:15px;top:6px;bottom:-22px;width:2px;
+    background:var(--line)}
+  .day:last-child .rail::before{display:none}
+  .node{position:absolute;left:6px;top:4px;width:20px;height:20px;border-radius:50%;
+    background:var(--ink);border:2px solid var(--accent,var(--teal));
+    box-shadow:0 0 0 5px rgba(18,17,26,1),0 0 22px -2px var(--accent,var(--teal));z-index:2}
+  .rail .date{margin-left:40px;padding-top:1px}
+  .rail .date .d{font-family:'Unbounded',sans-serif;font-weight:600;font-size:19px;line-height:1}
+  .rail .date .m{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+
+  .card{background:var(--ink-2);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    transition:border-color .4s ease,transform .4s ease}
+  .card:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));transform:translateY(-3px)}
+  .card .photo{position:relative;height:210px;background:linear-gradient(120deg,#241a2b,#12202a)}
+  .card .photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+  .card:hover .photo img{transform:scale(1.05)}
+  .card .photo::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(18,17,26,0) 40%,rgba(26,25,38,.9))}
+  .tag{position:absolute;left:16px;top:16px;z-index:2;font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:100px;
+    background:rgba(18,17,26,.7);border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);color:var(--accent)}
+  .card-body{padding:22px 24px 26px}
+  .card-body h3{font-family:'Unbounded',sans-serif;font-weight:600;font-size:22px;letter-spacing:-.01em;margin-bottom:4px}
+  .card-body .vibe{color:var(--sand-dim);font-size:14.5px;margin-bottom:18px}
+  .stops{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .stop{display:grid;grid-template-columns:74px 1fr;gap:14px;align-items:start}
+  .stop .t{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);padding-top:2px;white-space:nowrap}
+  .stop .s b{display:block;font-weight:600;font-size:15px}
+  .stop .s span{font-size:13.5px;color:var(--muted)}
+  .flag{margin-top:16px;display:flex;gap:10px;align-items:flex-start;font-size:13px;
+    background:color-mix(in srgb,var(--accent) 12%,transparent);
+    border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+    border-radius:12px;padding:11px 14px;color:#E7DECE}
+  .flag .k{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:11px;letter-spacing:.1em;white-space:nowrap;padding-top:2px}
+
+  /* ---------- VENUES ---------- */
+  .venues{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .venue{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 22px 24px;
+    transition:border-color .35s,transform .35s;position:relative;overflow:hidden}
+  .venue::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--vc,var(--teal))}
+  .venue:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--vc) 50%,var(--line))}
+  .venue h3{font-family:'Unbounded',sans-serif;font-weight:600;font-size:18px;margin-bottom:10px}
+  .vmeta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .chip{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+    padding:4px 9px;border-radius:100px;border:1px solid var(--line);color:var(--sand-dim)}
+  .chip.price{color:var(--vc);border-color:color-mix(in srgb,var(--vc) 45%,transparent)}
+  .venue p{font-size:14px;color:var(--sand-dim)}
+
+  /* ---------- TIPS ---------- */
+  .tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .tip{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--ink-2)}
+  .tip .k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ember-soft);margin-bottom:9px}
+  .tip p{font-size:14px;color:var(--sand-dim)}
+  .tip b{color:var(--sand);font-weight:600}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);padding:40px 0 60px;margin-top:20px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  footer .big{font-family:'Unbounded',sans-serif;font-weight:600;font-size:20px}
+  footer small{color:var(--muted);font-size:12.5px;max-width:440px;display:block;margin-top:6px}
+  footer .note{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.1em}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:640px){
+    .day{grid-template-columns:96px 1fr}
+    .rail .date .d{font-size:16px}
+    .stop{grid-template-columns:66px 1fr}
+    section{padding:56px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none;transition:none}
+    .card .photo img{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="photo">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Almaty%20Skyline%20from%20the%20K%C3%B6k%20T%C3%B6be%20hill.jpg?width=1600" alt="Панорама Алматы с горы Кок-Тобе" onerror="this.style.display='none'">
+  </div>
+  <div class="hero-inner">
+    <div class="wrap">
+      <div class="eyebrow">13–17 августа 2026 · Казахстан</div>
+      <h1>АЛМАТЫ</h1>
+      <p class="lede">Пять дней между горами и городом: Канье на стадионе, рассвет после рейва в Чарынском каньоне, бирюза Кольсая и спуск с Кок-Тобе на закате.</p>
+      <div class="stats">
+        <div class="stat"><b>5</b> дней</div>
+        <div class="stat"><b>1</b> стадион</div>
+        <div class="stat"><b>1</b> ночь в каньоне</div>
+        <div class="stat"><b>2</b> озера · 2 каньона</div>
+        <div class="stat"><b>∞</b> шопинг в Zara</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="route">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num">01</span>
+      <h2>Маршрут по дням</h2>
+      <p>Всё крутится вокруг двух фиксированных точек — концерта 14-го вечером и ночного фестиваля ŞUAQ 15-го. Остальное подстроено под них.</p>
+    </div>
+
+    <!-- DAY 13 -->
+    <article class="day reveal" style="--accent:var(--teal)">
+      <div class="rail"><span class="node"></span>
+        <div class="date"><div class="d">13</div><div class="m">авг · чт</div></div>
+      </div>
+      <div class="card">
+        <div class="photo"><span class="tag">3 локации · озёра + каньон</span>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%B7%D0%B5%D1%80%D0%BE%20%D0%9A%D0%BE%D0%BB%D1%8C%D1%81%D0%B0%D0%B9%20%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5%D0%B5.jpg?width=1600" alt="Нижнее Кольсайское озеро" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <h3>Прилёт в 00:00 → Кольсай-тур</h3>
+          <p class="vibe">Классический маршрут за один день: Чёрный каньон, озеро Каинды и Кольсай. Длинно, но охватывает всё сразу.</p>
+          <ul class="stops">
+            <li class="stop"><span class="t">~06:30</span><span class="s"><b>Ранний выезд</b><span>Так стартуют все туры; дорога по Кульджинке через Шелек</span></span></li>
+            <li class="stop"><span class="t">~10:00</span><span class="s"><b>Чёрный каньон</b><span>Короткая фотоостановка среди брутальных серо-коричневых скал</span></span></li>
+            <li class="stop"><span class="t">День</span><span class="s"><b>Озеро Каинды</b><span>Затопленный лес и стволы елей из воды — самое фотогеничное. Заброска на УАЗ + короткий трек</span></span></li>
+            <li class="stop"><span class="t">Обед</span><span class="s"><b>Гостевой дом в Саты</b><span>Домашняя кухня перед последней локацией</span></span></li>
+            <li class="stop"><span class="t">16:00</span><span class="s"><b>Кольсай + кофейня TARY</b><span>Нижнее озеро и та самая терраса, где все снимают рилс (~240 ступеней вверх)</span></span></li>
+            <li class="stop"><span class="t">~22:00</span><span class="s"><b>Возвращение в город</b><span>Ранний отбой — 14-е стартует спокойно</span></span></li>
+          </ul>
+          <div class="flag"><span class="k">важно</span><span>День длинный (~06:30–22:00). Возьми тёплые вещи и сменную обувь — в горах прохладнее. К Каинды едут на внедорожнике, дальше пешком; последняя нормальная заправка — в Шелеке.</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAY 14 -->
+    <article class="day reveal" style="--accent:var(--ember)">
+      <div class="rail"><span class="node"></span>
+        <div class="date"><div class="d">14</div><div class="m">авг · пт</div></div>
+      </div>
+      <div class="card">
+        <div class="photo"><span class="tag">Горы · город · концерт</span>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Almaty%20city%20skyline.jpg?width=1600" alt="Город Алматы" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <h3>Медео, шопинг и Канье</h3>
+          <p class="vibe">Отсыпаешься после Кольсая, поднимаешься в горы на Медео, а вечером — главное событие поездки.</p>
+          <ul class="stops">
+            <li class="stop"><span class="t">~11:00</span><span class="s"><b>Медео</b><span>Плотина, лестница в 842 ступени и виды на горы. ~20 мин от центра</span></span></li>
+            <li class="stop"><span class="t">по желанию</span><span class="s"><b>Мост Arman-köpir (Горельник)</b><span>77-м подвесной мост рядом с Медео — короткий трек в горку. Только если есть силы и время</span></span></li>
+            <li class="stop"><span class="t">13:30</span><span class="s"><b>Обед в AUYL</b><span>Рядом с Медео — модерн-казахская кухня в постройке-юрте</span></span></li>
+            <li class="stop"><span class="t">Вечер</span><span class="s"><b>Назад в город, отдых перед концертом</b><span>Лёгкий перекус, собраться без спешки</span></span></li>
+            <li class="stop"><span class="t">20:00</span><span class="s"><b>Концерт Канье Уэста</b><span>Центральный стадион, YE Tour 2026</span></span></li>
+          </ul>
+          <div class="flag"><span class="k">билеты</span><span>Билеты невозвратные. Приходи заранее и заложи время на вход и досмотр — ожидается один из крупнейших концертов в регионе.</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAY 15 -->
+    <article class="day reveal" style="--accent:var(--ember)">
+      <div class="rail"><span class="node"></span>
+        <div class="date"><div class="d">15</div><div class="m">авг · сб</div></div>
+      </div>
+      <div class="card">
+        <div class="photo"><span class="tag">Каньон · рейв всю ночь</span>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Charyn%20Canyon%2C%20Kazakhstan%2003.jpg?width=1600" alt="Чарынский каньон, Долина замков" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <h3>Чарынский каньон + ŞUAQ</h3>
+          <p class="vibe">Фестиваль идёт всю ночь — днём выспись, вечером танцуй, а ночью уезжай назад в город на своём транспорте.</p>
+          <ul class="stops">
+            <li class="stop"><span class="t">Днём</span><span class="s"><b>Отдых и сон</b><span>Впереди ночь на ногах — набери силы</span></span></li>
+            <li class="stop"><span class="t">~15:00</span><span class="s"><b>Долина замков</b><span>Прогулка по красным скалам на спаде дневной жары</span></span></li>
+            <li class="stop"><span class="t">17:00</span><span class="s"><b>Фестиваль ŞUAQ</b><span>Диджеи на закате, мэппинг на стенах каньона, сеты до 06:00</span></span></li>
+          </ul>
+          <div class="flag"><span class="k">без ночёвки</span><span>Организуй свой транспорт (частная машина или трансфер), чтобы уехать ночью, когда захочешь — фестивальные автобусы обычно везут назад только утром. В каньоне ночью прохладно, возьми тёплое.</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAY 16 -->
+    <article class="day reveal" style="--accent:var(--gold)">
+      <div class="rail"><span class="node"></span>
+        <div class="date"><div class="d">16</div><div class="m">авг · вс</div></div>
+      </div>
+      <div class="card">
+        <div class="photo"><span class="tag">Кок-Тобе · закат</span>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Almaty%2C%20Kok%20Tobe%20tower.jpg?width=1600" alt="Кок-Тобе, телебашня и парк" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <h3>Отсыпной, шопинг и Кок-Тобе на закате</h3>
+          <p class="vibe">После рейва — назад в город, отсыпаешься, днём шопинг, а под вечер тот самый спуск с горы на закате.</p>
+          <ul class="stops">
+            <li class="stop"><span class="t">Ночь</span><span class="s"><b>Дорога в Алматы</b><span>~3 ч из каньона после ŞUAQ; заселяемся и спим</span></span></li>
+            <li class="stop"><span class="t">по желанию</span><span class="s"><b>Butakty Cafe</b><span>Кофе с горным видом и рилс в Бутаковском ущелье — если проснёшься с силами</span></span></li>
+            <li class="stop"><span class="t">День</span><span class="s"><b>Zara + центр</b><span>ТРЦ MEGA Alma-Ata или Aport — спокойный шопинг под восстановление</span></span></li>
+            <li class="stop"><span class="t">~19:45</span><span class="s"><b>Кок-Тобе, спуск Fast Coaster</b><span>Скоростной спуск на санях по рельсам + виды на закатный город</span></span></li>
+          </ul>
+          <div class="flag"><span class="k">как попасть</span><span>Гондола наверх — от станции на Достык, 104А (у к/т «Арман»). Парк работает до 23:00.</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAY 17 -->
+    <article class="day reveal" style="--accent:var(--muted)">
+      <div class="rail"><span class="node"></span>
+        <div class="date"><div class="d">17</div><div class="m">авг · пн</div></div>
+      </div>
+      <div class="card">
+        <div class="card-body" style="padding-top:24px">
+          <h3>Вылет ✈</h3>
+          <p class="vibe">Очень ранний рейс — всё собрано с вечера.</p>
+          <ul class="stops">
+            <li class="stop"><span class="t">Ночь</span><span class="s"><b>Трансфер в аэропорт (ALA)</b><span>~30–40 мин от центра; такси/трансфер закажи заранее</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- VENUES -->
+<section style="background:var(--ink-2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num">02</span>
+      <h2>Где поесть и выпить</h2>
+      <p>Проверенные места на любой момент маршрута — от казахской кухни у гор до коктейлей на крыше. Бронь в Алматы обычно через WhatsApp, а не по телефону.</p>
+    </div>
+    <div class="venues">
+
+      <div class="venue reveal" style="--vc:var(--teal)">
+        <h3>AUYL</h3>
+        <div class="vmeta"><span class="chip">Казахская</span><span class="chip">у гор · Медеу</span><span class="chip price">$$$</span></div>
+        <p>Модерн-казахская кухня в 200-летней постройке в форме юрты, с видом на горы. Конина, бешбармак, костный мозг, местные вина. Атмосферно — бронируй заранее. Отлично ложится в горный день.</p>
+      </div>
+
+      <div class="venue reveal" style="--vc:var(--ember)">
+        <h3>Daredzhani</h3>
+        <div class="vmeta"><span class="chip">Грузинская</span><span class="chip">центр</span><span class="chip price">$$</span></div>
+        <p>Народный любимец: хачапури, хинкали и домашнее вино в тёплой обстановке. Отличное соотношение цены и качества, дружелюбный сервис, есть английское меню.</p>
+      </div>
+
+      <div class="venue reveal" style="--vc:var(--gold)">
+        <h3>Barmaglot × El&nbsp;Copitas</h3>
+        <div class="vmeta"><span class="chip">Коктейль-бар</span><span class="chip">центр</span><span class="chip price">$$$</span></div>
+        <p>Бар в духе «Алисы в Стране чудес», внутри — филиал легендарного El Copitas на агаве и мескале. Открыт с 17:00, есть фейс-контроль и вход по брони — оденься понаряднее.</p>
+      </div>
+
+      <div class="venue reveal" style="--vc:var(--teal)">
+        <h3>Sky Lounge &amp; Bar</h3>
+        <div class="vmeta"><span class="chip">Бар с видом</span><span class="chip">Esentai Tower</span><span class="chip price">$$$</span></div>
+        <p>30-й этаж, закат над городом и снежными пиками. Спокойное место под коктейль или ужин. Вход — через лобби отеля. Идеально поймать вечерний свет.</p>
+      </div>
+
+      <div class="venue reveal" style="--vc:var(--ember)">
+        <h3>Massimo Coffee Roasters</h3>
+        <div class="vmeta"><span class="chip">Спешелти-кофе</span><span class="chip">центр</span><span class="chip price">$$</span></div>
+        <p>Обжарка на месте, La Marzocco и баристы, которые проведут по сортам. Лучший утренний кофе перед долгой дорогой — возьми с собой зёрна.</p>
+      </div>
+
+      <div class="venue reveal" style="--vc:var(--gold)">
+        <h3>BATU bar &amp; terrace</h3>
+        <div class="vmeta"><span class="chip">Руфтоп</span><span class="chip">центр</span><span class="chip price">$$</span></div>
+        <p>Крыша с вечерней панорамой Алматы и внимательным сервисом — хорошее место, чтобы посмотреть на город сверху под конец дня.</p>
+      </div>
+
+      <div class="venue reveal" style="--vc:var(--teal)">
+        <h3>RENÉE CAFÉ</h3>
+        <div class="vmeta"><span class="chip">Французское · бранч</span><span class="chip">Фурманова</span><span class="chip price">$$</span></div>
+        <p>Уютное кафе-бистро во французском духе с красивым интерьером: свежие круассаны, хороший кофе и завтраки. Приятно начать день в центре перед шопингом или выездом в горы.</p>
+      </div>
+
+      <div class="venue reveal" style="--vc:var(--gold)">
+        <h3>Matchaba</h3>
+        <div class="vmeta"><span class="chip">Матча</span><span class="chip">пр. Абая</span><span class="chip price">$</span></div>
+        <p>Спешелти-матча в центре: матча-облако, клубничная матча, ходзича. Есть растительное молоко, а владелец сам подскажет, что выбрать. Отличная альтернатива кофе и кадр для сторис.</p>
+      </div>
+
+      <div class="venue reveal" style="--vc:var(--teal)">
+        <h3>Butakty Cafe</h3>
+        <div class="vmeta"><span class="chip">В горах</span><span class="chip">Бутаковское ущелье</span><span class="chip price">$$</span></div>
+        <p>Кафе в Бутаковском ущелье у тропы к водопаду — кофе и еда с горными видами. Классная остановка для короткого выезда в горы недалеко от города.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num">03</span>
+      <h2>Важно знать</h2>
+      <p>Мелочи, которые сэкономят нервы и время на этом маршруте.</p>
+    </div>
+    <div class="tips">
+      <div class="tip reveal"><div class="k">Кольсай</div><p>Дорога <b>~5 ч в одну сторону</b>, на весь день закладывай 15–16 ч. Асфальт почти до конца, последние км — гравий. Вход в нацпарк платный, эко-сбор на месте.</p></div>
+      <div class="tip reveal"><div class="k">Канье · 14 авг</div><p><b>Центральный стадион, 20:00.</b> Билеты невозвратные. Заранее реши, как добираться назад — после концерта у арены будет много народу.</p></div>
+      <div class="tip reveal"><div class="k">ŞUAQ · без ночёвки</div><p>Фестиваль идёт <b>с 17:00 до 06:00</b>, но до утра не остаёмся. Возьми <b>свой транспорт</b>, чтобы уехать ночью — автобусы обычно везут назад только утром. Ночью в каньоне прохладно.</p></div>
+      <div class="tip reveal"><div class="k">Кофейня TARY</div><p>Та самая точка над Нижним Кольсаем, где снимают рилс. Наверх — <b>~240 ступеней</b> от лодочной станции. Идёшь ради вида и кадра; на сервис и цены сильно не рассчитывай.</p></div>
+      <div class="tip reveal"><div class="k">Чарын днём</div><p>Каньон открытый и жаркий. По <b>Долине замков</b> комфортнее идти ближе к вечеру — вода, крем и кепка обязательны.</p></div>
+      <div class="tip reveal"><div class="k">Мосты у Медео</div><p>«Тот самый» — <b>Arman-köpir</b>, 77-м подвесной мост в ущелье Горельник рядом с Медео (открыт осенью 2025). Есть ещё <b>самый высокий мост КЗ</b> (~3000 м) в нацпарке, но до него — полноценный трек по тропе.</p></div>
+      <div class="tip reveal"><div class="k">Медео</div><p>Едешь ради <b>плотины, лестницы в 842 ступени и видов</b> — сам каток закрыт на реконструкцию (ориентировочно до 2027). Наверх — автобус №12 или такси ~20 мин. Рядом AUYL и канатка на Шымбулак.</p></div>
+      <div class="tip reveal"><div class="k">Кок-Тобе</div><p>Гондола — от Достык, 104А. <b>Fast Coaster</b> — единственный в стране скоростной спуск на санях по рельсам. Парк до 23:00, закат — лучшее время.</p></div>
+      <div class="tip reveal"><div class="k">Брони и вылет</div><p>Столы бронируй в <b>WhatsApp</b>, не звонком. Рейс 17-го очень ранний — трансфер в аэропорт (~30–40 мин) закажи с вечера.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="big">Хорошей поездки 🏔</div>
+      <small>Расстояния и время в пути ориентировочные. Даты событий проверяй у организаторов ближе к поездке.</small>
+    </div>
+    <div class="note">АЛМАТЫ · 13–17.08.2026</div>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.14});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.transitionDelay=(Math.min(i%3,2)*70)+'ms';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
